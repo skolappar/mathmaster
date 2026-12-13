@@ -622,13 +622,13 @@ const App: React.FC = () => {
                         </div>
                      ) : (
                        <>
-                         <span className="text-5xl mb-1">{prob.factorA}</span>
+                         <span className="text-5xl mb-1 whitespace-nowrap">{prob.factorA}{prob.operator === 'percentage' ? ' %' : ''}</span>
                          <span className="text-3xl opacity-80">
                             {prob.operator === 'addition' && '+'}
                             {prob.operator === 'subtraction' && '−'}
                             {prob.operator === 'division' && '÷'}
                             {prob.operator === 'multiplication' && '×'}
-                            {prob.operator === 'percentage' && '%'}
+                            {prob.operator === 'percentage' && 'av'}
                          </span>
                          <span className="text-5xl mt-1">{prob.factorB}</span>
                        </>

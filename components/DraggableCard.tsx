@@ -38,7 +38,7 @@ export const DraggableCard: React.FC<DraggableCardProps> = ({ id, factorA, facto
       case 'addition': return '+';
       case 'subtraction': return '−';
       case 'division': return '÷';
-      case 'percentage': return '%';
+      case 'percentage': return 'av';
       case 'multiplication': return '×';
       case 'algebra': return '=';
       default: return '';
@@ -79,7 +79,7 @@ export const DraggableCard: React.FC<DraggableCardProps> = ({ id, factorA, facto
 
     return (
       <div className="flex flex-col items-center justify-center">
-        <span className="text-3xl sm:text-4xl md:text-5xl mb-0.5 md:mb-1 drop-shadow-md leading-none">{factorA}</span>
+        <span className="text-3xl sm:text-4xl md:text-5xl mb-0.5 md:mb-1 drop-shadow-md leading-none whitespace-nowrap">{factorA}{operator === 'percentage' ? ' %' : ''}</span>
         <span className="text-lg sm:text-xl md:text-2xl opacity-80 leading-none py-0.5">{getOperatorSymbol()}</span>
         <span className="text-3xl sm:text-4xl md:text-5xl mt-0.5 md:mt-1 drop-shadow-md leading-none">{factorB}</span>
       </div>
