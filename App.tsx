@@ -78,6 +78,12 @@ const App: React.FC = () => {
 
   useEffect(() => {
     let timer: ReturnType<typeof setInterval>;
+    // Time can also run out through a wrong drop (minus 5 s, floored at 0): end the game here too
+    if (phase === 'playing' && stats.timeLeft <= 0) {
+      playSound('gameover', theme.id);
+      setPhase('gameover');
+      return;
+    }
     if (phase === 'playing' && stats.timeLeft > 0) {
       timer = setInterval(() => {
         setStats(prev => {
