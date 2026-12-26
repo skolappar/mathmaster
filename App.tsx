@@ -73,7 +73,7 @@ const App: React.FC = () => {
   
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 10 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 100, tolerance: 5 } })
+    useSensor(TouchSensor, { activationConstraint: { distance: 8 } })
   );
 
   useEffect(() => {
