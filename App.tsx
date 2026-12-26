@@ -378,35 +378,35 @@ const App: React.FC = () => {
       <div className={`app-screen h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col overflow-hidden transition-colors duration-1000`}>
         
         {/* Header */}
-        <div className="flex items-center justify-between p-2 pl-24 sm:p-4 sm:pl-24 md:p-6 md:pl-24 bg-black/20 backdrop-blur-md border-b border-white/10 shrink-0 z-20">
-          <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center justify-between gap-1 p-2 pl-24 sm:p-4 sm:pl-24 md:p-6 md:pl-24 bg-black/20 backdrop-blur-md border-b border-white/10 shrink-0 z-20">
+          <div className="flex items-center gap-1 sm:gap-2 md:gap-4 min-w-0">
             
             {phase === 'playing' && (
               <button 
                 onClick={() => setPhase('menu')}
-                className="p-1.5 md:p-2 rounded-lg md:rounded-xl bg-red-500/20 hover:bg-red-500/40 text-red-200 border border-red-500/30 transition-colors mr-1"
+                className="shrink-0 p-1 sm:p-1.5 md:p-2 rounded-lg md:rounded-xl bg-red-500/20 hover:bg-red-500/40 text-red-200 border border-red-500/30 transition-colors sm:mr-1"
                 title="Avsluta spel"
               >
                 <X size={20} className="md:w-6 md:h-6" />
               </button>
             )}
 
-            <h1 className="text-lg sm:text-xl md:text-2xl font-bold hidden md:block text-white/90">MatteMästaren</h1>
+            <h1 className="text-lg sm:text-xl md:text-2xl font-bold hidden lg:block text-white/90">MatteMästaren</h1>
             
             <button 
               onClick={cycleTheme}
-              className="p-1.5 md:p-2 rounded-lg md:rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="hidden min-[375px]:block shrink-0 p-1 sm:p-1.5 md:p-2 rounded-lg md:rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
               title="Byt tema"
             >
               <Palette size={18} className="md:w-5 md:h-5" />
             </button>
 
-            <div className={`flex items-center gap-2 px-2 py-1 md:px-4 md:py-2 rounded-lg md:rounded-xl border border-white/10 ${theme.primaryColor} bg-opacity-80 shadow-lg`}>
+            <div className={`shrink-0 flex items-center gap-2 px-2 py-1 md:px-4 md:py-2 rounded-lg md:rounded-xl border border-white/10 ${theme.primaryColor} bg-opacity-80 shadow-lg`}>
               <span className="text-white font-bold tracking-wide text-xs md:text-base whitespace-nowrap">Nivå {stats.level}</span>
             </div>
             
             {/* Show Current Operation */}
-            <div className="flex items-center justify-center w-7 h-7 md:w-10 md:h-10 rounded-full bg-white/10 border border-white/20">
+            <div className="hidden min-[400px]:flex items-center justify-center w-7 h-7 md:w-10 md:h-10 rounded-full bg-white/10 border border-white/20 shrink-0">
                {selectedOperation === 'multiplication' && <span className="text-purple-300 font-bold text-base md:text-lg">×</span>}
                {selectedOperation === 'addition' && <span className="text-green-300 font-bold text-base md:text-lg">+</span>}
                {selectedOperation === 'subtraction' && <span className="text-blue-300 font-bold text-base md:text-lg">−</span>}
@@ -423,7 +423,7 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-1 sm:gap-2 md:gap-4 shrink-0">
             {/* Enhanced Streak Display */}
             <div className="flex flex-col items-end hidden sm:flex">
               <div className={`
@@ -442,13 +442,13 @@ const App: React.FC = () => {
             </div>
 
             <div className="flex flex-col items-end">
-              <div className="flex items-center gap-1 md:gap-2">
-                <Trophy size={16} className="text-yellow-400 md:w-5 md:h-5" />
-                <span className="text-lg md:text-xl font-bold">{stats.score}</span>
+              <div className="flex items-center gap-0.5 sm:gap-1 md:gap-2">
+                <Trophy size={14} className="hidden min-[360px]:block text-yellow-400 sm:w-4 sm:h-4 md:w-5 md:h-5" />
+                <span className="text-sm sm:text-lg md:text-xl font-bold tabular-nums">{stats.score}</span>
               </div>
             </div>
 
-            <div className={`relative w-10 h-10 sm:w-12 sm:h-12 md:w-20 md:h-20 flex items-center justify-center rounded-full border-2 md:border-4 ${stats.timeLeft < 10 ? 'border-red-500 bg-red-500/20 animate-pulse' : 'border-blue-500 bg-blue-500/20'}`}>
+            <div className={`relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 md:w-20 md:h-20 flex items-center justify-center rounded-full border-2 md:border-4 ${stats.timeLeft < 10 ? 'border-red-500 bg-red-500/20 animate-pulse' : 'border-blue-500 bg-blue-500/20'}`}>
               <div className="flex flex-col items-center">
                 <span className="text-base sm:text-lg md:text-2xl font-black">{stats.timeLeft}</span>
                 <span className="text-[7px] md:text-[10px] uppercase font-bold">Sek</span>
