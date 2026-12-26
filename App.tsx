@@ -73,11 +73,17 @@ const App: React.FC = () => {
   
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 10 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 100, tolerance: 5 } })
+    useSensor(TouchSensor, { activationConstraint: { distance: 8 } })
   );
 
   useEffect(() => {
     let timer: ReturnType<typeof setInterval>;
+    // Time can also run out through a wrong drop (minus 5 s, floored at 0): end the game here too
+    if (phase === 'playing' && stats.timeLeft <= 0) {
+      playSound('gameover', theme.id);
+      setPhase('gameover');
+      return;
+    }
     if (phase === 'playing' && stats.timeLeft > 0) {
       timer = setInterval(() => {
         setStats(prev => {
@@ -257,8 +263,8 @@ const App: React.FC = () => {
 
   if (phase === 'menu') {
     return (
-      <div className={`min-h-screen w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col items-center justify-center px-4 pt-24 pb-4 text-white overflow-y-auto`}>
-        <div className="max-w-4xl w-full text-center space-y-4 md:space-y-8 animate-float py-8">
+      <div className={`app-screen h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col items-center px-4 pt-24 pb-4 text-white overflow-y-auto overscroll-contain`}>
+        <div className="max-w-4xl w-full text-center space-y-4 md:space-y-8 animate-float py-8 my-auto">
           <div className="flex flex-col items-center">
             <h1 className="text-4xl sm:text-5xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 drop-shadow-2xl">
               MatteMästaren
@@ -369,7 +375,7 @@ const App: React.FC = () => {
       onDragStart={handleDragStart} 
       onDragEnd={handleDragEnd}
     >
-      <div className={`min-h-screen w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col overflow-hidden transition-colors duration-1000`}>
+      <div className={`app-screen h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col overflow-hidden transition-colors duration-1000`}>
         
         {/* Header */}
         <div className="flex items-center justify-between p-2 pl-24 sm:p-4 sm:pl-24 md:p-6 md:pl-24 bg-black/20 backdrop-blur-md border-b border-white/10 shrink-0 z-20">
@@ -457,7 +463,10 @@ const App: React.FC = () => {
           {/* Active Cards Area (Top) - Allow it to shrink, but prioritize showing content */}
           <div className="flex-1 flex items-center justify-center py-2 md:py-4 min-h-0">
             {phase === 'playing' ? (
-              <div className="flex flex-wrap justify-center content-center gap-2 sm:gap-4 md:gap-8 perspective-1000 w-full h-full overflow-y-auto">
+              // Scroll in the outer box; the inner one is at least as tall and centres the cards, so a
+              // full level grows downwards and can be scrolled to its top (content-center alone cuts it off)
+              <div className="w-full h-full overflow-y-auto">
+              <div className="flex flex-wrap justify-center content-center gap-2 sm:gap-4 md:gap-8 perspective-1000 w-full min-h-full">
                 {problems.map((prob) => (
                   <DraggableCard 
                     key={prob.id} 
@@ -469,6 +478,7 @@ const App: React.FC = () => {
                     isShaking={shakeCardId === prob.id}
                   />
                 ))}
+              </div>
               </div>
             ) : null}
           </div>
