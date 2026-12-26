@@ -375,7 +375,7 @@ const App: React.FC = () => {
       onDragStart={handleDragStart} 
       onDragEnd={handleDragEnd}
     >
-      <div className={`min-h-screen w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col overflow-hidden transition-colors duration-1000`}>
+      <div className={`app-screen h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-gradient-to-br ${theme.bgGradient} flex flex-col overflow-hidden transition-colors duration-1000`}>
         
         {/* Header */}
         <div className="flex items-center justify-between p-2 pl-24 sm:p-4 sm:pl-24 md:p-6 md:pl-24 bg-black/20 backdrop-blur-md border-b border-white/10 shrink-0 z-20">
@@ -463,7 +463,10 @@ const App: React.FC = () => {
           {/* Active Cards Area (Top) - Allow it to shrink, but prioritize showing content */}
           <div className="flex-1 flex items-center justify-center py-2 md:py-4 min-h-0">
             {phase === 'playing' ? (
-              <div className="flex flex-wrap justify-center content-center gap-2 sm:gap-4 md:gap-8 perspective-1000 w-full h-full overflow-y-auto">
+              // Scroll in the outer box; the inner one is at least as tall and centres the cards, so a
+              // full level grows downwards and can be scrolled to its top (content-center alone cuts it off)
+              <div className="w-full h-full overflow-y-auto">
+              <div className="flex flex-wrap justify-center content-center gap-2 sm:gap-4 md:gap-8 perspective-1000 w-full min-h-full">
                 {problems.map((prob) => (
                   <DraggableCard 
                     key={prob.id} 
@@ -475,6 +478,7 @@ const App: React.FC = () => {
                     isShaking={shakeCardId === prob.id}
                   />
                 ))}
+              </div>
               </div>
             ) : null}
           </div>
